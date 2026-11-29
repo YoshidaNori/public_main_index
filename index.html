@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毎月のExcel仕事、もう少しラクにできるかも｜吉田nori</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --primary: #1a56db;
+    --primary-light: #ebf2ff;
+    --accent: #0d9488;
+    --accent-light: #e6f7f5;
+    --warn: #e11d48;
+    --warn-light: #fff1f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px 60px;
+  }
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 32px 22px 28px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(26, 86, 219, 0.2);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 25px;
+    line-height: 1.38;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .hero h1 span {
+    color: #fde047;
+  }
+  .hero p {
+    font-size: 15px;
+    opacity: 0.95;
+    margin-bottom: 20px;
+  }
+  .hero-svg {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 24px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--border);
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+
+  /* Checklist */
+  .check-list {
+    list-style: none;
+  }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .check-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--warn-light);
+    color: var(--warn);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .highlight-box {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1e3a8a;
+    margin-top: 12px;
+  }
+
+  /* Before After Diagram */
+  .ba-box {
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .ba-before {
+    background: var(--warn-light);
+    border: 1px solid #fecdd3;
+  }
+  .ba-after {
+    background: var(--accent-light);
+    border: 2px solid #5eead4;
+  }
+  .ba-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .ba-before .ba-label {
+    background: var(--warn);
+    color: #fff;
+  }
+  .ba-after .ba-label {
+    background: var(--accent);
+    color: #fff;
+  }
+  .ba-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .ba-desc {
+    font-size: 14px;
+    color: #334155;
+  }
+  .arrow-down {
+    text-align: center;
+    margin: 4px 0 10px;
+  }
+  .note-small {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Icon Cards (私がやること / 関わり方) */
+  .step-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .step-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-icon-box.teal {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .step-body {
+    flex: 1;
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step-badge {
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--primary);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .step-badge.teal {
+    background: var(--accent);
+  }
+  .step-desc {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.55;
+  }
+
+  /* Share Card */
+  .share-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    border: 2px solid #bae6fd;
+  }
+  .copy-area {
+    background: #ffffff;
+    border: 1px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+    color: #334155;
+    margin: 14px 0 10px;
+    line-height: 1.6;
+  }
+  .copy-btn {
+    width: 100%;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(26, 86, 219, 0.25);
+    transition: transform 0.1s, background 0.2s;
+  }
+  .copy-btn:active {
+    transform: scale(0.98);
+  }
+  .copy-btn.copied {
+    background: var(--accent);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px 10px 0;
+  }
+  .footer-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .footer-role {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .footer-msg {
+    display: inline-block;
+    margin-top: 12px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ファーストビュー -->
+  <header class="hero">
+    <div class="hero-badge">仕事のお悩み、聞かせてください</div>
+    <h1>毎月のExcel仕事、<br><span>もう少しラクに</span>できるかも。</h1>
+    <p>数字をコピーして、貼り付けて、確認して……<br>気がつけば半日が終わっている作業をスッキリさせます。</p>
+
+    <!-- 図解：コピペ地獄からスッキリへ -->
+    <svg class="hero-svg" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Left: Messy Excel -->
+      <rect x="8" y="16" width="118" height="88" rx="12" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+      <rect x="20" y="28" width="42" height="10" rx="3" fill="#fca5a5"/>
+      <rect x="68" y="28" width="46" height="10" rx="3" fill="#fde047"/>
+      <rect x="20" y="45" width="94" height="8" rx="3" fill="rgba(255,255,255,0.5)"/>
+      <rect x="20" y="59" width="76" height="8" rx="3" fill="rgba(255,255,255,0.5)"/>
+      <rect x="20" y="73" width="88" height="8" rx="3" fill="rgba(255,255,255,0.5)"/>
+      <text x="67" y="96" font-size="11" font-weight="bold" fill="#fde047" text-anchor="middle">手作業・コピペ…</text>
+
+      <!-- Arrow -->
+      <path d="M138 60 L192 60" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+      <path d="M184 51 L195 60 L184 69" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="165" y="46" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">仕組み化</text>
+
+      <!-- Right: Clean Result -->
+      <rect x="206" y="16" width="126" height="88" rx="12" fill="#ffffff"/>
+      <circle cx="269" cy="48" r="18" fill="#dcfce7"/>
+      <path d="M261 48 L267 54 L278 42" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="269" y="81" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">確認だけで完了！</text>
+      <text x="269" y="96" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">ミスも残業も減る</text>
+    </svg>
+  </header>
+
+  <!-- こんな仕事ありませんか？ -->
+  <section class="card">
+    <span class="section-tag">CHECK</span>
+    <h2>こんな仕事、ありませんか？</h2>
+    <ul class="check-list">
+      <li><span class="check-icon">!</span><span>毎月、同じ集計や資料づくりに半日かかる</span></li>
+      <li><span class="check-icon">!</span><span>大量の数字をExcelに手作業でコピーしている</span></li>
+      <li><span class="check-icon">!</span><span>VLOOKUPやピボットが複雑になってきた</span></li>
+      <li><span class="check-icon">!</span><span>もっとラクな方法がありそうだけど調べる時間がない</span></li>
+    </ul>
+    <div class="highlight-box">
+      ひとつでも思い当たれば、お役に立てるかもしれません。
+    </div>
+  </section>
+
+  <!-- Before / After 図解 -->
+  <section class="card">
+    <span class="section-tag">IMAGE</span>
+    <h2>たとえば、こんなふうに変わります</h2>
+
+    <div class="ba-box ba-before">
+      <span class="ba-label">BEFORE（いままで）</span>
+      <div class="ba-title">いくつもの表を見比べて手作業コピー</div>
+      <p class="ba-desc">毎月同じ手順で数字を写して、間違いがないか何度も目で確認……。</p>
+    </div>
+
+    <div class="arrow-down">
+      <svg width="36" height="28" viewBox="0 0 36 28" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 2 L18 22 M9 14 L18 23 L27 14" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="ba-box ba-after">
+      <span class="ba-label">AFTER（これから）</span>
+      <div class="ba-title">条件をセットして、繰り返し実行！</div>
+      <p class="ba-desc">Accessのクエリなどを使い、決まった集計は自動処理。<strong>毎月の作業が「確認するだけ」</strong>になります。</p>
+    </div>
+
+    <p class="note-small">※仕事の内容やデータによって、できることは異なります。</p>
+  </section>
+
+  <!-- 私がやること -->
+  <section class="card">
+    <span class="section-tag">WHAT I DO</span>
+    <h2>私がやること</h2>
+    <p style="font-size: 15px; margin-bottom: 12px;">
+      会社で長年、データを扱う仕事をしてきました。<br>
+      得意なのは<strong>「いつもやっている面倒な作業を、もっと簡単にできないか」</strong>と考えること。
+    </p>
+
+    <div class="step-grid">
+      <!-- 1. 耳のアイコン -->
+      <div class="step-item">
+        <div class="step-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/>
+            <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <div class="step-title"><span class="step-badge">1</span>お話を聞きます</div>
+          <div class="step-desc">いまの仕事の流れを、普段の言葉で教えてください。難しい専門用語は使いません。</div>
+        </div>
+      </div>
+
+      <!-- 2. 虫眼鏡アイコン -->
+      <div class="step-item">
+        <div class="step-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <div class="step-title"><span class="step-badge">2</span>ムダを見つけます</div>
+          <div class="step-desc">「ここが一番時間を食っていますね」というポイントを一緒に探します。Excelのままでいいかも含めて整理します。</div>
+        </div>
+      </div>
+
+      <!-- 3. スパナ・仕組みづくりアイコン -->
+      <div class="step-item">
+        <div class="step-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <div class="step-title"><span class="step-badge">3</span>ラクになる形を一緒につくります</div>
+          <div class="step-desc">Accessのクエリなどを使い、自分で続けられるやり方を一緒に身につけます。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 関わり方 -->
+  <section class="card">
+    <span class="section-tag" style="background: var(--accent-light); color: var(--accent);">WAYS</span>
+    <h2>まずは、気軽にお話ししませんか？</h2>
+    <p style="font-size: 14.5px; color: #334155; margin-bottom: 14px;">
+      「うちの仕事も、何とかなるかな？」そんな段階で大丈夫です。いきなり講座を受けたり、何かを購入したりする必要はありません。
+    </p>
+
+    <div class="step-grid">
+      <!-- ① 1対1のおしゃべり相談（吹き出しアイコン） -->
+      <div class="step-item" style="background: #f0fdfa; border-color: #ccfbf1;">
+        <div class="step-icon-box teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <div class="step-title"><span class="step-badge teal">①</span>1対1のおしゃべり相談</div>
+          <div class="step-desc">今の仕事の流れを聞いて、どこに時間がかかっているのか一緒に考えます。まずはここからです。</div>
+        </div>
+      </div>
+
+      <!-- ② 少人数の一日講座（パソコンアイコン） -->
+      <div class="step-item" style="background: #f0fdfa; border-color: #ccfbf1;">
+        <div class="step-icon-box teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="2" y1="20" x2="22" y2="20"/>
+          </svg>
+        </div>
+        <div class="step-body">
+          <div class="step-title"><span class="step-badge teal">②</span>少人数の一日講座（準備中）</div>
+          <div class="step-desc">パソコンを使って、1日でひとつの作業をラクにする体験をします。（2027年1月ごろ予定）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 紹介のお願い -->
+  <section class="card share-card">
+    <span class="section-tag" style="background:#e0f2fe; color:#0369a1;">SHARE</span>
+    <h2>こんな人が身近にいたら、教えてください</h2>
+    <ul class="check-list" style="margin-bottom: 12px;">
+      <li style="background:#fff;"><span class="check-icon" style="background:#e0f2fe; color:#0284c7;">✓</span><span>毎月の集計や資料づくりに追われている人</span></li>
+      <li style="background:#fff;"><span class="check-icon" style="background:#e0f2fe; color:#0284c7;">✓</span><span>Excelで頑張っているけれど仕事が終わらない人</span></li>
+    </ul>
+    <p style="font-size: 14px; font-weight: 700; color: #0f172a;">
+      「こういうことを手伝ってくれる人がいるよ」と、このページをそのまま送っていただけたら嬉しいです！
+    </p>
+
+    <div class="copy-area" id="shareText">知り合いで、Excelの面倒な集計やコピペ作業をラクにする手伝いをしている吉田さんという方がいます。「毎月の作業が大変…」と困っていたら、一度話を聞いてみるとヒントがもらえるかも！</div>
+
+    <button class="copy-btn" id="copyBtn" onclick="copyShareText()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span id="copyBtnLabel">知り合いに送る紹介文をコピー</span>
+    </button>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer-name">吉田 nori</div>
+    <div class="footer-role">データの仕事をラクにするお手伝い</div>
+    <div class="footer-msg">このページをお渡しした私まで、直接ご連絡ください</div>
+  </footer>
+
+</div>
+
+<script>
+function copyShareText() {
+  const text = document.getElementById('shareText').innerText + "\n" + window.location.href;
+  const btn = document.getElementById('copyBtn');
+  const label = document.getElementById('copyBtnLabel');
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      showCopied(btn, label);
+    });
+  } else {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    showCopied(btn, label);
+  }
+}
+
+function showCopied(btn, label) {
+  btn.classList.add('copied');
+  label.innerText = 'コピーしました！LINEやメールに貼れます';
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    label.innerText = '知り合いに送る紹介文をコピー';
+  }, 2500);
+}
+</script>
+
+</body>
+</html>
